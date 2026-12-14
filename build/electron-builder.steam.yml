@@ -1,0 +1,36 @@
+appId: ru.fixcoin.internetgenesis
+productName: Internet Genesis
+copyright: Copyright © 2026 FIXCOIN-SS14
+directories:
+  output: dist/steam
+  buildResources: build
+files:
+  - electron/**/*
+  - server/**/*
+  - web/**/*
+  - package.json
+  - "!server/data*/**"
+  - "!**/*.map"
+  - "!**/.DS_Store"
+asar: true
+npmRebuild: false
+compression: normal
+win:
+  target:
+    - target: portable
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: InternetGenesis-${version}-steam.${ext}
+portable:
+  artifactName: InternetGenesis-${version}-steam.exe
+  requestExecutionLevel: user
+extraMetadata:
+  edition: steam
+  steam:
+    appId: ""
+    dlc:
+      network: ""
+      power: ""
+      automation: ""
+      office: ""

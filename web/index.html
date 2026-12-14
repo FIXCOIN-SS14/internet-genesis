@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Internet Genesis</title>
+<meta name="description" content="Internet Genesis — симулятор рождения интернета. Построй сеть от кабеля до облака, спутников и миллионов пользователей.">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="boot" class="boot">
+  <div class="boot-orb"><span>◎</span></div>
+  <div class="boot-word">INTERNET <b>GENESIS</b></div>
+  <div class="boot-bar"><i></i></div>
+  <p id="bootMsg">Загружаем сеть…</p>
+</div>
+
+<div id="app" class="app" hidden>
+  <!-- ================= ГЛАВНОЕ МЕНЮ ================= -->
+  <section id="screen-menu" class="screen menu-screen">
+    <canvas id="menuBg" aria-hidden="true"></canvas>
+    <div class="menu-vignette"></div>
+    <header class="menu-top">
+      <div class="brand">
+        <span class="brand-mark">◎</span>
+        <span class="brand-name">INTERNET <b>GENESIS</b></span>
+      </div>
+      <div class="menu-top-right">
+        <span class="edition-badge" id="editionBadge">ЮMoney</span>
+        <button class="account-chip" data-s="account" title="Аккаунт">
+          <span class="avatar" id="menuAvatar">Г</span>
+          <span class="account-chip-text">
+            <b id="menuEmail">Гость</b>
+            <small id="menuPlan">войди, чтобы сохранять</small>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <div class="menu-main">
+      <div class="hero">
+        <div class="hero-kicker"><span class="dot"></span> симулятор рождения интернета · 1985 → 2026</div>
+        <h1>INTERNET<br><span>GENESIS</span></h1>
+        <p class="hero-lead">Начни с одного кабеля в подвале и доведи сеть до оптоволокна, спутников, облака и миллиардов пользователей. Каждый год — новая технология, каждое событие — новый вызов.</p>
+        <div class="hero-actions">
+          <button class="btn primary xl" id="btnPlay"><span class="btn-ic">▶</span> Играть</button>
+          <button class="btn xl" data-s="shop"><span class="btn-ic">◆</span> Магазин наборов</button>
+        </div>
+        <div class="hero-chips">
+          <span><i>⌁</i> сеть</span><span><i>⚡</i> энергия</span><span><i>☁</i> облако</span><span><i>▤</i> офис</span><span><i>✦</i> события</span>
+        </div>
+      </div>
+
+      <aside class="menu-side">
+        <div class="panel account-panel" id="menuAccount">
+          <div class="panel-head"><b>Аккаунт</b><button class="mini-link" data-s="settings">настройки</button></div>
+          <div class="account-guest">
+            <p>Прогресс и покупки привязываются к e-mail. Играть можно и гостем — сохранение останется в этом браузере.</p>
+            <div class="row gap">
+              <button class="btn small primary" data-s="login">Войти</button>
+              <button class="btn small" data-s="register">Регистрация</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel news-panel">
+          <div class="panel-head"><b>Лента событий</b><button class="mini-link" data-s="news">все</button></div>
+          <div id="menuNews" class="menu-news"><p class="dim">Пока тихо. Начни игру — и интернет оживёт.</p></div>
+        </div>
+
+        <div class="panel stats-panel">
+          <div class="panel-head"><b>Твоя сеть</b><button class="mini-link" data-s="quests">задания</button></div>
+          <div class="stat-grid">
+            <div><small>Лучший онлайн</small><b data-stat="users">0</b></div>
+            <div><small>Эра</small><b data-stat="era">1</b></div>
+            <div><small>Достижения</small><b data-stat="ach">0/0</b></div>
+            <div><small>Задания</small><b data-stat="quests">0/0</b></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="menu-foot">
+      <span>Internet Genesis v2.0.0 · <span id="footEdition">ЮMoney</span> · <span id="footBuild">web</span></span>
+      <span class="foot-links">
+        <button data-s="about">О проекте</button>
+        <button data-s="rules">Правила</button>
+        <button data-s="settings">Настройки</button>
+        <button data-s="tutorial">Обучение</button>
+      </span>
+    </footer>
+    <div class="offline-banner" id="offlineBanner" hidden>Нет связи с сервером — доступна офлайн-игра без аккаунта и покупок.</div>
+  </section>
+
+  <!-- ================= ИГРА ================= -->
+  <section id="screen-game" class="screen game-screen" hidden>
+    <main><canvas id="map"></canvas><div id="wins"></div></main>
+
+    <header id="hud">
+      <div class="pill" title="Пользователи"><i>☻</i><b id="users">0</b><small id="urate"></small></div>
+      <div class="pill" title="Очки исследований"><i>⚛</i><b id="rp">0</b><small id="rrate"></small></div>
+      <div class="pill" title="Кредиты"><i>¤</i><b id="cr">0</b><small id="crr"></small></div>
+      <div class="pill" title="Искры"><i>✦</i><b id="sp">0</b><small>искры</small></div>
+      <div class="pill" title="Год"><i>⌛</i><b id="yr">1985</b><small>год</small></div>
+      <div class="pill" title="Электричество"><i>⚡</i><b id="pw">0 кВт</b><small id="pwr"></small></div>
+    </header>
+
+    <div class="rail">
+      <button class="ib" id="bMenu" title="Меню и настройки" aria-label="Меню">☰</button>
+      <button class="ib" id="bOff" title="Офис и найм" aria-label="Офис и найм" hidden>▤</button>
+      <button class="ib" id="bTech" title="Исследования" aria-label="Исследования">⚛</button>
+      <button class="ib" id="bNews" title="События и новости" aria-label="События">✉</button>
+      <button class="ib" id="bQuest" title="Задания" aria-label="Задания">✓</button>
+      <button class="ib" id="bHome" title="К Интернету" aria-label="К Интернету">⌂</button>
+      <button class="ib" id="bZi" title="Приблизить" aria-label="Приблизить">＋</button>
+      <button class="ib" id="bZo" title="Отдалить" aria-label="Отдалить">－</button>
+      <button class="ib" id="bReset" title="Сброс прогресса" aria-label="Сброс прогресса">↺</button>
+    </div>
+
+    <div class="ticker" id="ticker" title="Открыть события">
+      <div class="ticker-label">LIVE</div>
+      <div class="ticker-view"><div id="tickerText">Интернет 1985 года ждёт первого сервера…</div></div>
+    </div>
+
+    <div class="sync-badge" id="syncBadge"><span class="sync-dot"></span><span id="syncText">локально</span></div>
+
+    <footer>
+      <div id="sel" hidden>
+        <span id="selinfo"></span>
+        <button id="bLink"></button>
+        <button id="bUp"></button>
+        <button id="bOpen">Окно сервера</button>
+        <button id="bUnlock" hidden>Открыть набор</button>
+        <button id="bDel">Удалить</button>
+      </div>
+      <div id="pal"></div>
+    </footer>
+
+  </section>
+
+  <div id="msg"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="modalRoot"></div>
+  <div id="confetti" class="confetti-layer" aria-hidden="true"></div>
+</div>
+
+<script src="js/products.js"></script>
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/entitlements.js"></script>
+<script src="js/api.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/save.js"></script>
+<script src="js/events.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/map.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/quests.js"></script>
+<script src="js/windows.js"></script>
+<script src="js/actions.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/auth-ui.js"></script>
+<script src="js/shop-ui.js"></script>
+<script src="js/dev-ui.js"></script>
+<script src="js/menu-bg.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

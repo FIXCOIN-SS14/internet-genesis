@@ -1,0 +1,31 @@
+{
+  "name": "internet-genesis",
+  "version": "2.0.0",
+  "description": "Internet Genesis — игра про зарождение интернета: аккаунты, наборы модулей, ЮMoney и Steam.",
+  "main": "electron/main.js",
+  "author": "FIXCOIN-SS14",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/start.js",
+    "web": "node server/start.js --open",
+    "owner:init": "node server/scripts/owner-init.js",
+    "test": "node --test",
+    "dist": "npm run dist:yoomoney",
+    "dist:yoomoney": "electron-builder --config build/electron-builder.yoomoney.yml",
+    "dist:steam": "electron-builder --config build/electron-builder.steam.yml",
+    "dist:all": "npm run dist:yoomoney && npm run dist:steam",
+    "smoke": "electron . --smoke-test"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "puppeteer-core": "24.10.2"
+  }
+}

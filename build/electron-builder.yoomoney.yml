@@ -1,0 +1,29 @@
+appId: ru.fixcoin.internetgenesis
+productName: Internet Genesis
+copyright: Copyright © 2026 FIXCOIN-SS14
+directories:
+  output: dist/yoomoney
+  buildResources: build
+files:
+  - electron/**/*
+  - server/**/*
+  - web/**/*
+  - package.json
+  - "!server/data*/**"
+  - "!**/*.map"
+  - "!**/.DS_Store"
+asar: true
+npmRebuild: false
+compression: normal
+win:
+  target:
+    - target: portable
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: InternetGenesis-${version}-yoomoney.${ext}
+portable:
+  artifactName: InternetGenesis-${version}-yoomoney.exe
+  requestExecutionLevel: user
+extraMetadata:
+  edition: yoomoney
